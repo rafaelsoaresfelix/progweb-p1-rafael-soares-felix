@@ -3,9 +3,8 @@
 Aplicação fullstack para gestão de pacientes e agendamento de consultas médicas em uma clínica.
 Projeto 1 da disciplina Programação Web (UEPB, 2026.2).
 
-- **Aplicação:** *(adicione aqui o link da Vercel após o deploy)*
-- **API:** *(adicione aqui o link do Render após o deploy)*
-- **Vídeo de apresentação:** *(adicione aqui o link do vídeo)*
+- **Aplicação:** https://progweb-p1-rafael-soares-felix-fron.vercel.app
+- **API:** https://progweb-p1-rafael-soares-felix.onrender.com
 
 > A API está no plano grátis do Render: o primeiro acesso pode levar cerca de
 > um minuto, e os dados voltam aos de exemplo a cada reinício do serviço.
