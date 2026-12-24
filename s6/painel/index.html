@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banco UEPB · Clientes</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <img src="img/logo.svg" alt="" width="36" height="36">
+    <h1>Banco UEPB · Clientes</h1>
+  </header>
+
+  <main class="container">
+    <div id="status" class="alert alert-info" role="status" aria-live="polite">
+      Carregando clientes…
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <h2 id="titulo-form">Novo cliente</h2>
+        <form id="form-cliente">
+          <div class="mb-3">
+            <label for="nome" class="form-label">Nome completo</label>
+            <input id="nome" name="nome" type="text" class="form-control" required minlength="2">
+          </div>
+          <div class="mb-3">
+            <label for="cpf" class="form-label">CPF</label>
+            <input id="cpf" name="cpf" type="text" class="form-control" required
+                   pattern="\d{11}" maxlength="11" inputmode="numeric" aria-describedby="cpf-dica">
+            <div id="cpf-dica" class="form-text">Somente os 11 números, sem pontos nem traço.</div>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">E-mail</label>
+            <input id="email" name="email" type="email" class="form-control" required>
+          </div>
+          <div class="d-flex gap-2">
+            <button id="salvar" type="submit" class="btn btn-primary">Salvar cliente</button>
+            <button id="cancelar" type="button" class="btn btn-outline-secondary d-none">Cancelar edição</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="col-lg-8">
+        <h2 id="titulo-lista" tabindex="-1">Clientes cadastrados</h2>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr>
+                <th scope="col">Nome</th>
+                <th scope="col">CPF</th>
+                <th scope="col">E-mail</th>
+                <th scope="col">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="lista"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

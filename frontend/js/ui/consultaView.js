@@ -1,6 +1,7 @@
 // Camada de UI das consultas.
 // Desenha a tabela com os nomes dos pacientes, popula o <select> e captura os eventos.
 const el = {
+  titulo: document.querySelector('#titulo-consultas'),
   form: document.querySelector('#form-consulta'),
   paciente: document.querySelector('#con-paciente'),
   salvar: document.querySelector('#con-salvar'),
@@ -31,13 +32,14 @@ function celula(texto, classe = '') {
   return td;
 }
 
-function botao(texto, acao, id, classe) {
+function botao(texto, acao, id, classe, ariaLabel) {
   const b = document.createElement('button');
   b.type = 'button';
   b.textContent = texto;
   b.className = `btn btn-sm ${classe}`;
   b.dataset.acao = acao;
   b.dataset.id = id;
+  if (ariaLabel) b.setAttribute('aria-label', ariaLabel);
   return b;
 }
 
@@ -50,8 +52,20 @@ function linha(consulta, editandoId) {
 
   const acoes = celula('', 'text-end text-nowrap');
   acoes.append(
-    botao('Editar', 'editar', consulta.id, 'btn-outline-primary me-1'),
-    botao('Remover', 'remover', consulta.id, 'btn-outline-danger'),
+    botao(
+      'Editar',
+      'editar',
+      consulta.id,
+      'btn-outline-primary me-1',
+      `Editar consulta de ${pacienteNome} (${consulta.especialidade})`,
+    ),
+    botao(
+      'Remover',
+      'remover',
+      consulta.id,
+      'btn-outline-danger',
+      `Remover consulta de ${pacienteNome} (${consulta.especialidade})`,
+    ),
   );
 
   tr.append(
@@ -104,6 +118,14 @@ export const consultaView = {
 
   limparForm() {
     el.form.reset();
+  },
+
+  focarForm() {
+    el.form.pacienteId.focus();
+  },
+
+  focarTitulo() {
+    el.titulo.focus();
   },
 
   aoEnviar(fn) {
