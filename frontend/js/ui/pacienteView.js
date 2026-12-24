@@ -20,13 +20,14 @@ function celula(texto, classe = '') {
   return td;
 }
 
-function botao(texto, acao, id, classe) {
+function botao(texto, acao, id, classe, ariaLabel) {
   const b = document.createElement('button');
   b.type = 'button';
   b.textContent = texto;
   b.className = `btn btn-sm ${classe}`;
   b.dataset.acao = acao;
   b.dataset.id = id;
+  if (ariaLabel) b.setAttribute('aria-label', ariaLabel);
   return b;
 }
 
@@ -36,8 +37,8 @@ function linha(paciente, editandoId) {
 
   const acoes = celula('', 'text-end text-nowrap');
   acoes.append(
-    botao('Editar', 'editar', paciente.id, 'btn-outline-primary me-1'),
-    botao('Remover', 'remover', paciente.id, 'btn-outline-danger'),
+    botao('Editar', 'editar', paciente.id, 'btn-outline-primary me-1', `Editar ${paciente.nome}`),
+    botao('Remover', 'remover', paciente.id, 'btn-outline-danger', `Remover ${paciente.nome}`),
   );
 
   tr.append(
