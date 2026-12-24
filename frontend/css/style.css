@@ -9,3 +9,9 @@ tr.editando > td {
 .numero {
   font-variant-numeric: tabular-nums;
 }
+
+/* Foco sempre visível para quem navega pelo teclado */
+:focus-visible {
+  outline: 3px solid #21295C;
+  outline-offset: 2px;
+}

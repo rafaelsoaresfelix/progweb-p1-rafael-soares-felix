@@ -1,6 +1,7 @@
 // Camada de UI das consultas.
 // Desenha a tabela com os nomes dos pacientes, popula o <select> e captura os eventos.
 const el = {
+  titulo: document.querySelector('#titulo-consultas'),
   form: document.querySelector('#form-consulta'),
   paciente: document.querySelector('#con-paciente'),
   salvar: document.querySelector('#con-salvar'),
@@ -117,6 +118,14 @@ export const consultaView = {
 
   limparForm() {
     el.form.reset();
+  },
+
+  focarForm() {
+    el.form.pacienteId.focus();
+  },
+
+  focarTitulo() {
+    el.titulo.focus();
   },
 
   aoEnviar(fn) {

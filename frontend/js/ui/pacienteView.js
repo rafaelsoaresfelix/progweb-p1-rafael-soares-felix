@@ -1,6 +1,7 @@
 // Camada de UI dos pacientes.
 // Não faz fetch e não decide regras: apenas desenha o estado e captura eventos do DOM.
 const el = {
+  titulo: document.querySelector('#titulo-pacientes'),
   form: document.querySelector('#form-paciente'),
   salvar: document.querySelector('#pac-salvar'),
   cancelar: document.querySelector('#pac-cancelar'),
@@ -77,6 +78,14 @@ export const pacienteView = {
 
   limparForm() {
     el.form.reset();
+  },
+
+  focarForm() {
+    el.form.nome.focus();
+  },
+
+  focarTitulo() {
+    el.titulo.focus();
   },
 
   aoEnviar(fn) {

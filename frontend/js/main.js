@@ -44,6 +44,7 @@ async function salvarPaciente(dados) {
     aviso.erro(e.message);
   } finally {
     pacientes.set({ salvando: false });
+    pacienteView.focarForm();
   }
 }
 
@@ -58,6 +59,7 @@ function editarPaciente(id) {
 function cancelarEdicaoPaciente() {
   pacienteView.limparForm();
   pacientes.set({ editandoId: null });
+  pacienteView.focarForm();
 }
 
 async function removerPaciente(id) {
@@ -68,6 +70,7 @@ async function removerPaciente(id) {
     aviso.sucesso('Paciente removido com sucesso.');
     if (pacientes.get().editandoId === id) cancelarEdicaoPaciente();
     await carregarPacientes();
+    pacienteView.focarTitulo();
   } catch (e) {
     aviso.erro(e.message);
   }
@@ -123,6 +126,7 @@ async function salvarConsulta(dados) {
     aviso.erro(e.message);
   } finally {
     consultas.set({ salvando: false });
+    consultaView.focarForm();
   }
 }
 
@@ -137,6 +141,7 @@ function editarConsulta(id) {
 function cancelarEdicaoConsulta() {
   consultaView.limparForm();
   consultas.set({ editandoId: null });
+  consultaView.focarForm();
 }
 
 async function removerConsulta(id) {
@@ -147,6 +152,7 @@ async function removerConsulta(id) {
     aviso.sucesso('Consulta removida com sucesso.');
     if (consultas.get().editandoId === id) cancelarEdicaoConsulta();
     await carregarConsultas();
+    consultaView.focarTitulo();
   } catch (e) {
     aviso.erro(e.message);
   }
